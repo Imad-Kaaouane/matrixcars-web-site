@@ -1,0 +1,115 @@
+# ============================================
+# MATRIXCARS - WordPress .gitignore
+# ============================================
+
+# ----------------------------
+# WordPress Core (managed by WP itself)
+# ----------------------------
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+
+# ----------------------------
+# Sensitive Configuration
+# ----------------------------
+wp-config.php
+.env
+.env.local
+.env.*.local
+*.sql
+*.sql.gz
+
+# ----------------------------
+# Default WordPress Themes
+# ----------------------------
+/wp-content/themes/twenty*/
+
+# ----------------------------
+# Default WordPress Plugins
+# ----------------------------
+/wp-content/plugins/hello.php
+/wp-content/plugins/akismet/
+
+# ----------------------------
+# User Uploads (media, images, PDFs)
+# ----------------------------
+/wp-content/uploads/
+
+# ----------------------------
+# Cache & Temporary Files
+# ----------------------------
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backups/
+/wp-content/advanced-cache.php
+/wp-content/object-cache.php
+/wp-content/db.php
+/wp-content/sunrise.php
+*.log
+debug.log
+error_log
+
+# ----------------------------
+# OS Generated Files
+# ----------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+@eaDir/
+
+# ----------------------------
+# IDE & Editor Files
+# ----------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ----------------------------
+# Node / Build Tools
+# ----------------------------
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+dist/
+build/
+
+# ----------------------------
+# Temporary / Diagnostic Scripts (we created these)
+# ----------------------------
+fix-*.php
+verify-*.php
+install-*.php
+debug-*.php
+test-*.php
+check-*.php
+
+# ----------------------------
+# Backup Files
+# ----------------------------
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+*.temp
+*-backup.php
+*-copy.php
+
+# ----------------------------
+# WordPress Recovery / Crash Files
+# ----------------------------
+/.maintenance
+/.htaccess.bak
+/wp-content/debug.log

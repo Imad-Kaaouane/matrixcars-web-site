@@ -1,0 +1,92 @@
+body.lang-ar {
+    direction: rtl;
+    text-align: right;
+    font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif;
+}
+
+body.lang-ar .section-title::after {
+    margin-right: 0;
+    margin-left: auto;
+}
+
+body.lang-ar .vehicle-card-specs,
+body.lang-ar .form-grid,
+body.lang-ar .filter-range {
+    direction: rtl;
+}
+
+body.lang-ar .spec-item {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .vehicle-badges {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .gallery-nav.prev {
+    left: auto;
+    right: 16px;
+}
+
+body.lang-ar .gallery-nav.next {
+    right: auto;
+    left: 16px;
+}
+
+body.lang-ar .specs-table-row .value {
+    text-align: left;
+}
+
+body.lang-ar .hero-search {
+    direction: rtl;
+}
+
+body.lang-ar .vehicle-card-footer {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .contact-list li {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+body.lang-ar .feature-card,
+body.lang-ar .value-card {
+    text-align: right;
+}
+
+body.lang-ar .catalogue-header {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .filter-chip {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .header-actions {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .main-nav {
+    direction: rtl;
+}
+
+body.lang-ar .footer-grid {
+    direction: rtl;
+}
+
+body.lang-ar .footer-bottom {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .pagination {
+    direction: rtl;
+}
+
+body.lang-ar .vehicle-detail-header {
+    flex-direction: row-reverse;
+}
+
+body.lang-ar .vehicle-detail-meta {
+    flex-direction: row-reverse;
+}
