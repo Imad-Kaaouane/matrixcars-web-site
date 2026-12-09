@@ -20,7 +20,7 @@ if ($title_text === '') {
 }
 $price_str  = mc_vehicle_price($post_id);
 ?>
-<article class="vehicle-card">
+<article class="vehicle-card" data-reveal>
     <a href="<?php echo esc_url($permalink); ?>" class="vehicle-card-image" aria-label="<?php echo esc_attr($title_text); ?>">
         <?php if (has_post_thumbnail($post_id)) : ?>
             <?php echo get_the_post_thumbnail($post_id, 'mc_vehicle_card', array(

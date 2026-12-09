@@ -333,6 +333,10 @@ if (!function_exists('mc_t')) {
             'showroom_location' => array('fr' => 'Showroom Casablanca', 'ar' => 'صالة العرض الدار البيضاء'),
             'opening_hours' => array('fr' => 'Horaires d\'ouverture', 'ar' => 'ساعات العمل'),
             'skip_to_content' => array('fr' => 'Aller au contenu principal', 'ar' => 'انتقل إلى المحتوى الرئيسي'),
+            'brands_showcase_eyebrow' => array('fr' => 'Constructeurs & Sélection', 'ar' => 'العلامات المختارة'),
+            'brands_showcase_title' => array('fr' => 'Découvrez les plus grandes marques automobiles', 'ar' => 'اكتشف أرقى العلامات التجارية للسيارات في العالم'),
+            'brands_showcase_aria' => array('fr' => 'Galerie des marques automobiles représentées', 'ar' => 'شريط العلامات التجارية للسيارات'),
+            'brands_filter_aria' => array('fr' => 'Filtrer le catalogue par marque :', 'ar' => 'تصفية الكتالوج حسب الماركة:'),
         );
 
         $lang = mc_get_current_lang();
@@ -371,7 +375,7 @@ function mc_enqueue_assets() {
 
     wp_enqueue_style(
         'mc-fonts',
-        'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
+        'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
         array(),
         null
     );

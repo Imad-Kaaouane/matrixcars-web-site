@@ -165,7 +165,7 @@ foreach ($gallery_ids as $gid) {
                 <?php echo mc_icon('shield'); ?>
                 <div>
                     <strong><?php echo esc_html(mc_t('certified_130')); ?></strong><br>
-                    <a href="<?php echo esc_url($exp_url); ?>" style="color:var(--mc-crimson);font-weight:600;">
+                    <a href="<?php echo esc_url($exp_url); ?>" style="color:var(--mc-accent);font-weight:600;">
                         <?php echo esc_html(mc_t('expertise_section_link')); ?>
                     </a>
                 </div>

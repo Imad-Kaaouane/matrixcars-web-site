@@ -31,17 +31,17 @@ $lang = mc_get_current_lang();
         </div>
 
         <div class="mc-process-grid">
-            <article class="mc-process-step">
+            <article class="mc-process-step" data-reveal>
                 <span class="mc-process-step__num">01</span>
                 <h3><?php echo esc_html($lang === 'ar' ? 'أرسل تفاصيل سيارتك' : 'Décrivez votre véhicule'); ?></h3>
                 <p><?php echo esc_html($lang === 'ar' ? 'أدخل المعلومات الأساسية والصور وسعر البيع المطلوب عبر الاستمارة أسفله.' : 'Renseignez les caractéristiques clés, ajoutez jusqu\'à 10 photos et indiquez votre prix souhaité.'); ?></p>
             </article>
-            <article class="mc-process-step">
+            <article class="mc-process-step" data-reveal>
                 <span class="mc-process-step__num">02</span>
                 <h3><?php echo esc_html($lang === 'ar' ? 'معاينة وفحص 130 نقطة' : 'Évaluation & expertise 130 pts'); ?></h3>
                 <p><?php echo esc_html($lang === 'ar' ? 'يتواصل معك مستشارونا لتأكيد القيمة وتحديد موعد الفحص التقني.' : 'Un conseiller vous contacte rapidement pour valider la valorisation et planifier le contrôle technique.'); ?></p>
             </article>
-            <article class="mc-process-step">
+            <article class="mc-process-step" data-reveal>
                 <span class="mc-process-step__num">03</span>
                 <h3><?php echo esc_html($lang === 'ar' ? 'عرض احترافي وبيع سريع' : 'Mise en vitrine & cession sereine'); ?></h3>
                 <p><?php echo esc_html($lang === 'ar' ? 'نعرض سيارتك بأعلى جودة وندير التواصل مع المشترين حتى إتمام البيع.' : 'Nous prenons en charge la présentation, la qualification des acheteurs et la transaction.'); ?></p>

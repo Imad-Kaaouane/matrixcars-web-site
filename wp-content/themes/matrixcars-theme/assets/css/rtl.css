@@ -1,7 +1,6 @@
 /*
  * MatrixCars RTL Overrides (Arabic)
- * Logical CSS properties in main.css handle most layout mirroring automatically.
- * This file covers directional icons, hero gradients, and typography details.
+ * Logical CSS properties handle layout mirroring; this covers gradients and directional glyphs.
  */
 
 body.lang-ar {
@@ -13,15 +12,15 @@ body.lang-ar {
 body.lang-ar .mc-hero__bg::after {
     background: linear-gradient(
         265deg,
-        rgba(10, 11, 13, 0.94) 0%,
-        rgba(10, 11, 13, 0.76) 44%,
-        rgba(10, 11, 13, 0.25) 100%
+        rgba(11, 13, 16, 0.94) 0%,
+        rgba(11, 13, 16, 0.72) 45%,
+        rgba(11, 13, 16, 0.24) 100%
     ),
     linear-gradient(
         180deg,
-        rgba(10, 11, 13, 0.55) 0%,
-        rgba(10, 11, 13, 0.08) 38%,
-        rgba(10, 11, 13, 0.88) 100%
+        rgba(11, 13, 16, 0.36) 0%,
+        rgba(11, 13, 16, 0.08) 40%,
+        rgba(11, 13, 16, 0.9) 100%
     );
 }
 
@@ -29,6 +28,14 @@ body.lang-ar .btn-details svg,
 body.lang-ar .mc-hero__actions .btn svg,
 body.lang-ar .mc-promo-split__actions .btn svg {
     transform: scaleX(-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body.lang-ar .btn:hover:not([disabled]) svg,
+    body.lang-ar .vehicle-card:hover .btn-details svg,
+    body.lang-ar .btn-details:hover svg {
+        transform: scaleX(-1) translateX(3px);
+    }
 }
 
 body.lang-ar .gallery-nav.prev,

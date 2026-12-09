@@ -13,7 +13,9 @@ $contact_url  = mc_get_page_url('page-contact.php', 'contact');
 <html <?php language_attributes(); ?> dir="<?php echo $lang === 'ar' ? 'rtl' : 'ltr'; ?>">
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0D10">
+    <script>document.documentElement.classList.add('mc-js');</script>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -21,7 +23,7 @@ $contact_url  = mc_get_page_url('page-contact.php', 'contact');
 
 <a class="skip-link" href="#main-content"><?php echo esc_html(mc_t('skip_to_content')); ?></a>
 
-<header class="site-header <?php echo is_front_page() ? '' : 'solid'; ?>" id="siteHeader">
+<header class="site-header" id="siteHeader">
     <div class="container">
         <div class="header-inner">
             <a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo" aria-label="<?php echo esc_attr($site_name); ?>">
@@ -34,12 +36,12 @@ $contact_url  = mc_get_page_url('page-contact.php', 'contact');
             </a>
 
             <nav class="main-nav" id="mainNav" aria-label="<?php echo esc_attr($lang === 'ar' ? 'التنقل الرئيسي' : 'Navigation principale'); ?>">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="<?php echo is_front_page() ? 'current' : ''; ?>"><?php echo esc_html(mc_t('home')); ?></a>
-                <a href="<?php echo esc_url($vehicles_url); ?>" class="<?php echo (is_post_type_archive('mc_vehicle') || is_singular('mc_vehicle') || is_page_template('page-vehicles.php') || is_tax()) ? 'current' : ''; ?>"><?php echo esc_html(mc_t('buy_car')); ?></a>
-                <a href="<?php echo esc_url($search_url); ?>" class="<?php echo is_page_template('page-search-car.php') ? 'current' : ''; ?>"><?php echo esc_html(mc_t('search_for_me_btn')); ?></a>
-                <a href="<?php echo esc_url($exp_url); ?>" class="<?php echo is_page_template('page-our-expertise.php') ? 'current' : ''; ?>"><?php echo esc_html(mc_t('expertise')); ?></a>
-                <a href="<?php echo esc_url($about_url); ?>" class="<?php echo is_page_template('page-about-us.php') ? 'current' : ''; ?>"><?php echo esc_html(mc_t('about')); ?></a>
-                <a href="<?php echo esc_url($contact_url); ?>" class="<?php echo is_page_template('page-contact.php') ? 'current' : ''; ?>"><?php echo esc_html(mc_t('contact')); ?></a>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="<?php echo is_front_page() ? 'current' : ''; ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('home')); ?></a>
+                <a href="<?php echo esc_url($vehicles_url); ?>" class="<?php echo (is_post_type_archive('mc_vehicle') || is_singular('mc_vehicle') || is_page_template('page-vehicles.php') || is_tax()) ? 'current' : ''; ?>"<?php echo (is_post_type_archive('mc_vehicle') || is_page_template('page-vehicles.php')) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('buy_car')); ?></a>
+                <a href="<?php echo esc_url($search_url); ?>" class="<?php echo is_page_template('page-search-car.php') ? 'current' : ''; ?>"<?php echo is_page_template('page-search-car.php') ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('search_for_me_btn')); ?></a>
+                <a href="<?php echo esc_url($exp_url); ?>" class="<?php echo is_page_template('page-our-expertise.php') ? 'current' : ''; ?>"<?php echo is_page_template('page-our-expertise.php') ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('expertise')); ?></a>
+                <a href="<?php echo esc_url($about_url); ?>" class="<?php echo is_page_template('page-about-us.php') ? 'current' : ''; ?>"<?php echo is_page_template('page-about-us.php') ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('about')); ?></a>
+                <a href="<?php echo esc_url($contact_url); ?>" class="<?php echo is_page_template('page-contact.php') ? 'current' : ''; ?>"<?php echo is_page_template('page-contact.php') ? ' aria-current="page"' : ''; ?>><?php echo esc_html(mc_t('contact')); ?></a>
                 <a href="<?php echo esc_url($sell_url); ?>" class="btn btn-primary mobile-nav-cta"><?php echo esc_html(mc_t('sell_car')); ?></a>
             </nav>
 

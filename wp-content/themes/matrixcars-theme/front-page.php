@@ -11,7 +11,7 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
 ?>
 
 <!-- 1. CINEMATIC SHOWROOM HERO -->
-<section class="mc-hero">
+<section class="mc-hero" data-enter>
     <div class="mc-hero__bg">
         <img src="<?php echo esc_url($hero_img); ?>"
              alt="<?php echo esc_attr($lang === 'ar' ? 'معرض MatrixCars للسيارات الفاخرة' : 'Showroom MatrixCars Casablanca'); ?>"
@@ -21,16 +21,16 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
 
     <div class="container mc-hero__inner">
         <div class="mc-hero__copy">
-            <span class="mc-eyebrow">MatrixCars · Casablanca</span>
+            <span class="mc-eyebrow">Casablanca · Inspection 130 points</span>
             <h1 class="mc-hero__title">
                 <?php echo $lang === 'ar'
-                    ? 'السيارات المختارة <span class="accent">بمعايير النخبة</span>'
-                    : 'L\'automobile d\'exception, <span class="accent">sans compromis</span>'; ?>
+                    ? 'سيارات فاخرة ومفحوصة <span class="accent">في المغرب</span>'
+                    : 'Showroom automobile de sélection <span class="accent">au Maroc</span>'; ?>
             </h1>
             <p class="mc-hero__desc">
                 <?php echo $lang === 'ar'
-                    ? 'تشكيلة منتقاة بعناية من السيارات الفاخرة والموثوقة في المغرب. كل مركبة تخضع لفحص تقني من 130 نقطة قبل دخول صالة العرض.'
-                    : 'Une sélection rigoureuse de véhicules d\'exception au Maroc. Chaque automobile est inspectée sur 130 points de contrôle avant d\'intégrer notre showroom.'; ?>
+                    ? 'تشكيلة منتقاة بعناية من السيارات الفاخرة والموثوقة. كل مركبة تخضع لفحص تقني من 130 نقطة قبل دخول صالة العرض.'
+                    : 'Véhicules d\'exception inspectés sur 130 points de contrôle, présentés avec historique vérifié et accompagnement direct à Casablanca.'; ?>
             </p>
             <div class="mc-hero__actions">
                 <a href="<?php echo esc_url($vehicles_url); ?>" class="btn btn-primary">
@@ -88,13 +88,16 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
     </div>
 </section>
 
-<!-- 2. FEATURED VEHICLES -->
+<!-- 2. MOVING CAR BRAND LOGO SHOWCASE -->
+<?php get_template_part('template-parts/brand-carousel'); ?>
+
+<!-- 3. FEATURED VEHICLES -->
 <?php
 $featured = mc_get_featured_vehicles(6);
 if (!empty($featured)) : ?>
-<section class="mc-section mc-section--white">
+<section class="mc-section mc-section--ivory">
     <div class="container">
-        <div class="mc-section-head">
+        <div class="mc-section-head" data-reveal>
             <div class="mc-section-head__text">
                 <span class="mc-eyebrow"><?php echo esc_html($lang === 'ar' ? 'صالة العرض' : 'Sélection du showroom'); ?></span>
                 <h2 class="mc-section-head__title"><?php echo esc_html(mc_t('featured')); ?></h2>
@@ -119,13 +122,13 @@ if (!empty($featured)) : ?>
 </section>
 <?php endif; ?>
 
-<!-- 3. BROWSE BY VEHICLE CATEGORY -->
+<!-- 4. BROWSE BY VEHICLE CATEGORY -->
 <?php if (!is_wp_error($body_types) && !empty($body_types)) :
     $display_categories = array_slice($body_types, 0, 5);
 ?>
-<section class="mc-section mc-section--ivory">
+<section class="mc-section mc-section--white">
     <div class="container">
-        <div class="mc-section-head">
+        <div class="mc-section-head" data-reveal>
             <div class="mc-section-head__text">
                 <span class="mc-eyebrow"><?php echo esc_html(mc_t('body_type')); ?></span>
                 <h2 class="mc-section-head__title"><?php echo esc_html(mc_t('browse_by_category')); ?></h2>
@@ -137,11 +140,11 @@ if (!empty($featured)) : ?>
             <?php foreach ($display_categories as $cat) :
                 $cat_url = add_query_arg('body_type', $cat->term_id, $vehicles_url);
                 ?>
-                <a href="<?php echo esc_url($cat_url); ?>" class="mc-category-tile">
+                <a href="<?php echo esc_url($cat_url); ?>" class="mc-category-tile" data-reveal>
                     <svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 19h40M8 19l3-7.5C12.2 8.8 14.6 7 17.5 7h11.2c2.8 0 5.3 1.6 6.8 4l3.5 3.5c1.5 1 2.5 2.6 2.5 4.5H8z"/>
-                        <circle cx="13.5" cy="20" r="3.5" fill="var(--mc-surface)"/>
-                        <circle cx="35.5" cy="20" r="3.5" fill="var(--mc-surface)"/>
+                        <circle cx="13.5" cy="20" r="3.5" fill="var(--mc-canvas)"/>
+                        <circle cx="35.5" cy="20" r="3.5" fill="var(--mc-canvas)"/>
                     </svg>
                     <span class="mc-category-tile__name"><?php echo esc_html($cat->name); ?></span>
                     <span class="mc-category-tile__count">
@@ -154,13 +157,13 @@ if (!empty($featured)) : ?>
 </section>
 <?php endif; ?>
 
-<!-- 4. LATEST ARRIVALS -->
+<!-- 5. LATEST ARRIVALS -->
 <?php
 $latest = mc_get_latest_vehicles(6);
 if (!empty($latest)) : ?>
-<section class="mc-section mc-section--white">
+<section class="mc-section mc-section--ivory">
     <div class="container">
-        <div class="mc-section-head">
+        <div class="mc-section-head" data-reveal>
             <div class="mc-section-head__text">
                 <span class="mc-eyebrow"><?php echo esc_html($lang === 'ar' ? 'وصل حديثاً' : 'Nouveautés'); ?></span>
                 <h2 class="mc-section-head__title"><?php echo esc_html(mc_t('latest_vehicles')); ?></h2>
@@ -180,10 +183,10 @@ if (!empty($latest)) : ?>
 </section>
 <?php endif; ?>
 
-<!-- 5. WHY CHOOSE MATRIXCARS (TRUST PILLARS) -->
-<section class="mc-section mc-section--ivory">
+<!-- 6. WHY CHOOSE MATRIXCARS (TRUST PILLARS) -->
+<section class="mc-section mc-section--white">
     <div class="container">
-        <div class="mc-section-head">
+        <div class="mc-section-head" data-reveal>
             <div class="mc-section-head__text">
                 <span class="mc-eyebrow"><?php echo esc_html($lang === 'ar' ? 'الالتزام والجودة' : 'Engagements'); ?></span>
                 <h2 class="mc-section-head__title"><?php echo esc_html(mc_t('why_choose')); ?></h2>
@@ -228,7 +231,7 @@ if (!empty($latest)) : ?>
                 ),
             );
             foreach ($pillars as $p) : ?>
-                <article class="mc-pillar">
+                <article class="mc-pillar" data-reveal>
                     <span class="mc-pillar__num"><?php echo esc_html($p['num']); ?></span>
                     <h3 class="mc-pillar__title"><?php echo esc_html($lang === 'ar' ? $p['title_ar'] : $p['title_fr']); ?></h3>
                     <p class="mc-pillar__desc"><?php echo esc_html($lang === 'ar' ? $p['desc_ar'] : $p['desc_fr']); ?></p>
@@ -238,11 +241,11 @@ if (!empty($latest)) : ?>
     </div>
 </section>
 
-<!-- 6. EXPERTISE 130 POINTS ARCHITECTURAL SHOWCASE -->
+<!-- 7. EXPERTISE 130 POINTS ARCHITECTURAL SHOWCASE -->
 <section class="mc-section mc-section--dark">
     <div class="container">
         <div class="mc-expertise-split">
-            <div>
+            <div data-reveal>
                 <span class="mc-eyebrow"><?php echo esc_html(mc_t('expertise')); ?></span>
                 <h2 class="mc-section-head__title"><?php echo esc_html(mc_t('expertise_section_title')); ?></h2>
                 <p class="mc-section-head__desc" style="margin-bottom: 28px;">
@@ -265,7 +268,7 @@ if (!empty($latest)) : ?>
                     array('num' => '06', 'fr' => mc_t('expertise_axis_06'), 'ar' => mc_t('expertise_axis_06')),
                 );
                 foreach ($axes as $axis) : ?>
-                    <div class="mc-axis-chip">
+                    <div class="mc-axis-chip" data-reveal>
                         <span class="mc-axis-chip__num"><?php echo esc_html($axis['num']); ?></span>
                         <span class="mc-axis-chip__label"><?php echo esc_html($lang === 'ar' ? $axis['ar'] : $axis['fr']); ?></span>
                     </div>

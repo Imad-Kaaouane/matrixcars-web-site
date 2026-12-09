@@ -1,20 +1,6 @@
 (function() {
     'use strict';
 
-    // Header scroll state
-    const header = document.getElementById('siteHeader');
-    if (header) {
-        const updateHeader = () => {
-            if (window.scrollY > 32) {
-                header.classList.add('scrolled');
-            } else if (!header.classList.contains('solid')) {
-                header.classList.remove('scrolled');
-            }
-        };
-        updateHeader();
-        window.addEventListener('scroll', updateHeader, { passive: true });
-    }
-
     // Accessible mobile navigation drawer
     const mobileToggle = document.getElementById('mobileToggle');
     const mainNav = document.getElementById('mainNav');
@@ -121,4 +107,95 @@
             }
         });
     });
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll Reveal System (IntersectionObserver + stagger per grid container)
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (revealEls.length) {
+        // Assign clean stagger within grid siblings (0ms, 55ms, 110ms, capped at 220ms)
+        const parentSeen = new WeakMap();
+        revealEls.forEach(el => {
+            const parent = el.parentElement;
+            if (!parent) return;
+            const count = parentSeen.get(parent) || 0;
+            parentSeen.set(parent, count + 1);
+            if (count > 0) {
+                el.style.setProperty('--reveal-delay', `${Math.min(count, 4) * 55}ms`);
+            }
+        });
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealEls.forEach(el => el.classList.add('is-revealed'));
+        } else {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -6% 0px',
+                threshold: 0.06
+            });
+
+            revealEls.forEach(el => observer.observe(el));
+        }
+    }
+
+    // Subtle Desktop Hero Parallax (GPU translate3d, disabled on mobile/reduced motion)
+    const heroSection = document.querySelector('.mc-hero');
+    if (heroSection && !reducedMotion && window.innerWidth >= 960) {
+        let ticking = false;
+        const updateParallax = () => {
+            ticking = false;
+            const rect = heroSection.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                const shift = Math.min(48, Math.max(0, -rect.top * 0.14));
+                heroSection.style.setProperty('--mc-hero-shift', `${shift.toFixed(1)}px`);
+            }
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }, { passive: true });
+    }
+
+    // Touch toggle pause/resume on Moving Brand Marquee
+    document.querySelectorAll('[data-marquee]').forEach(marquee => {
+        marquee.addEventListener('touchstart', () => {
+            marquee.classList.toggle('is-paused');
+        }, { passive: true });
+    });
+
+    // Progressive Navigation Exit Transition (preserves bfcache & WP history)
+    if (!reducedMotion) {
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('mc-page-leaving');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            if (link.target === '_blank' || link.hasAttribute('download')) return;
+
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+
+            let url;
+            try {
+                url = new URL(href, window.location.href);
+            } catch (_) {
+                return;
+            }
+            if (url.origin !== window.location.origin || url.pathname.includes('wp-admin')) return;
+            if (url.href === window.location.href) return;
+
+            document.body.classList.add('mc-page-leaving');
+        });
+    }
 })();

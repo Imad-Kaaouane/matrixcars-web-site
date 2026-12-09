@@ -94,7 +94,7 @@ $pagination_add_args = array_filter(array(
         <div class="filters-panel__head">
             <h2><?php echo esc_html(mc_t('filters')); ?></h2>
             <?php if (!empty($active_chips)) : ?>
-                <a href="<?php echo esc_url($reset_url); ?>" style="font-size:0.8rem;color:var(--mc-crimson);font-weight:600;">
+                <a href="<?php echo esc_url($reset_url); ?>" style="font-size:0.84rem;color:var(--mc-accent);font-weight:600;">
                     <?php echo esc_html(mc_t('clear_filters')); ?>
                 </a>
             <?php endif; ?>

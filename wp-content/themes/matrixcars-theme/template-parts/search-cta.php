@@ -3,9 +3,9 @@ $lang       = mc_get_current_lang();
 $search_url = mc_get_page_url('page-search-car.php', 'recherchez-moi-une-voiture');
 $sell_url   = mc_get_page_url('page-sell-your-car.php', 'sell-your-car');
 ?>
-<section class="mc-section mc-section--ivory">
+<section class="mc-section mc-section--stone">
     <div class="container">
-        <div class="mc-promo-split">
+        <div class="mc-promo-split" data-reveal>
             <div class="mc-promo-split__body">
                 <span class="mc-eyebrow">
                     <?php echo esc_html($lang === 'ar' ? 'خدمة الكونسيرج' : 'Conciergerie MatrixCars'); ?>

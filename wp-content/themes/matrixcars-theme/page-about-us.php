@@ -27,12 +27,12 @@ $showroom_img = get_template_directory_uri() . '/assets/images/showroom-about.jp
 <section class="mc-section mc-section--ivory">
     <div class="container">
         <div class="about-content">
-            <div class="about-image">
+            <div class="about-image" data-reveal>
                 <img src="<?php echo esc_url($showroom_img); ?>"
                      alt="<?php echo esc_attr($lang === 'ar' ? 'معرض MatrixCars' : 'Showroom MatrixCars Casablanca'); ?>">
             </div>
 
-            <div class="about-copy">
+            <div class="about-copy" data-reveal>
                 <span class="mc-eyebrow"><?php echo esc_html($lang === 'ar' ? 'هويتنا' : 'Identité & Mission'); ?></span>
                 <h2>
                     <?php echo esc_html($lang === 'ar' ? 'رؤيتنا لعالم السيارات' : 'Notre vision de l\'automobile'); ?>
@@ -68,7 +68,7 @@ $showroom_img = get_template_directory_uri() . '/assets/images/showroom-about.jp
                 array('num' => '04', 'title_fr' => 'Confiance', 'title_ar' => 'الثقة', 'desc_fr' => 'Une relation durable avec nos clients avant, pendant et après la remise des clés.', 'desc_ar' => 'علاقة ثقة مستمرة مع عملائنا في كل مرحلة.'),
             );
             foreach ($values as $v) : ?>
-                <article class="value-card">
+                <article class="value-card" data-reveal>
                     <div class="num"><?php echo esc_html($v['num']); ?></div>
                     <h3><?php echo esc_html($lang === 'ar' ? $v['title_ar'] : $v['title_fr']); ?></h3>
                     <p><?php echo esc_html($lang === 'ar' ? $v['desc_ar'] : $v['desc_fr']); ?></p>

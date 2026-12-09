@@ -33,7 +33,7 @@ $vehicles_url = mc_get_page_url('page-vehicles.php', 'vehicles');
                 array('num' => '06', 'icon' => 'search', 'title' => mc_t('expertise_axis_06'), 'desc' => mc_t('expertise_axis_06_desc')),
             );
             foreach ($axes as $axis) : ?>
-                <article class="axe-card">
+                <article class="axe-card" data-reveal>
                     <div class="axe-header">
                         <span class="axe-number">AXE <?php echo esc_html($axis['num']); ?></span>
                         <div class="axe-icon"><?php echo mc_icon($axis['icon']); ?></div>
@@ -58,23 +58,23 @@ $vehicles_url = mc_get_page_url('page-vehicles.php', 'vehicles');
         </div>
 
         <div class="rating-scale">
-            <div class="rating-item">
+            <div class="rating-item" data-reveal>
                 <div class="rating-stars" aria-label="5 / 5">★★★★★</div>
                 <p class="rating-text"><?php echo esc_html(mc_t('expertise_rating_5')); ?></p>
             </div>
-            <div class="rating-item">
+            <div class="rating-item" data-reveal>
                 <div class="rating-stars" aria-label="4 / 5">★★★★☆</div>
                 <p class="rating-text"><?php echo esc_html(mc_t('expertise_rating_4')); ?></p>
             </div>
-            <div class="rating-item">
+            <div class="rating-item" data-reveal>
                 <div class="rating-stars" aria-label="3 / 5">★★★☆☆</div>
                 <p class="rating-text"><?php echo esc_html(mc_t('expertise_rating_3')); ?></p>
             </div>
-            <div class="rating-item">
+            <div class="rating-item" data-reveal>
                 <div class="rating-stars" aria-label="2 / 5">★★☆☆☆</div>
                 <p class="rating-text"><?php echo esc_html(mc_t('expertise_rating_2')); ?></p>
             </div>
-            <div class="rating-item">
+            <div class="rating-item" data-reveal>
                 <div class="rating-stars" aria-label="1 / 5">★☆☆☆☆</div>
                 <p class="rating-text"><?php echo esc_html(mc_t('expertise_rating_1')); ?></p>
             </div>
