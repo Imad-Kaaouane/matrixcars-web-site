@@ -849,7 +849,13 @@ function mc_ajax_search_request() {
     $body .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
     $body .= "👉 Voir la demande: " . admin_url('post.php?post=' . $post_id . '&action=edit');
 
-    wp_mail($admin_email, $subject, $body);}
+    wp_mail($admin_email, $subject, $body);
+
+    $success_msg = (isset($_COOKIE['mc_lang']) && $_COOKIE['mc_lang'] === 'ar')
+        ? 'تم إرسال طلب البحث بنجاح. سيتواصل معك فريقنا قريباً.'
+        : 'Votre demande de recherche a bien été enregistrée. Notre équipe vous contactera rapidement.';
+    wp_send_json_success(array('message' => $success_msg));
+}
 add_action('wp_ajax_mc_search_request', 'mc_ajax_search_request');
 add_action('wp_ajax_nopriv_mc_search_request', 'mc_ajax_search_request');
 

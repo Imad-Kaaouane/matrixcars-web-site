@@ -1,92 +1,53 @@
+/*
+ * MatrixCars RTL Overrides (Arabic)
+ * Logical CSS properties in main.css handle most layout mirroring automatically.
+ * This file covers directional icons, hero gradients, and typography details.
+ */
+
 body.lang-ar {
     direction: rtl;
     text-align: right;
-    font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif;
+    font-family: var(--mc-font-arabic);
 }
 
-body.lang-ar .section-title::after {
-    margin-right: 0;
-    margin-left: auto;
+body.lang-ar .mc-hero__bg::after {
+    background: linear-gradient(
+        265deg,
+        rgba(10, 11, 13, 0.94) 0%,
+        rgba(10, 11, 13, 0.76) 44%,
+        rgba(10, 11, 13, 0.25) 100%
+    ),
+    linear-gradient(
+        180deg,
+        rgba(10, 11, 13, 0.55) 0%,
+        rgba(10, 11, 13, 0.08) 38%,
+        rgba(10, 11, 13, 0.88) 100%
+    );
 }
 
-body.lang-ar .vehicle-card-specs,
-body.lang-ar .form-grid,
-body.lang-ar .filter-range {
-    direction: rtl;
+body.lang-ar .btn-details svg,
+body.lang-ar .mc-hero__actions .btn svg,
+body.lang-ar .mc-promo-split__actions .btn svg {
+    transform: scaleX(-1);
 }
 
-body.lang-ar .spec-item {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .vehicle-badges {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .gallery-nav.prev {
+body.lang-ar .gallery-nav.prev,
+body.lang-ar .mc-lightbox__nav.prev {
     left: auto;
-    right: 16px;
+    right: 14px;
 }
 
-body.lang-ar .gallery-nav.next {
+body.lang-ar .gallery-nav.next,
+body.lang-ar .mc-lightbox__nav.next {
     right: auto;
-    left: 16px;
+    left: 14px;
+}
+
+body.lang-ar .gallery-nav svg,
+body.lang-ar .mc-lightbox__nav svg {
+    transform: scaleX(-1);
 }
 
 body.lang-ar .specs-table-row .value {
     text-align: left;
-}
-
-body.lang-ar .hero-search {
-    direction: rtl;
-}
-
-body.lang-ar .vehicle-card-footer {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .contact-list li {
-    flex-direction: row-reverse;
-    text-align: right;
-}
-
-body.lang-ar .feature-card,
-body.lang-ar .value-card {
-    text-align: right;
-}
-
-body.lang-ar .catalogue-header {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .filter-chip {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .header-actions {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .main-nav {
-    direction: rtl;
-}
-
-body.lang-ar .footer-grid {
-    direction: rtl;
-}
-
-body.lang-ar .footer-bottom {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .pagination {
-    direction: rtl;
-}
-
-body.lang-ar .vehicle-detail-header {
-    flex-direction: row-reverse;
-}
-
-body.lang-ar .vehicle-detail-meta {
-    flex-direction: row-reverse;
 }

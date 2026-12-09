@@ -1,58 +1,83 @@
-<?php /* Template Name: About Us */ get_header(); ?>
+<?php
+/* Template Name: About Us */
+get_header();
 
-<div class="page-header">
+$lang         = mc_get_current_lang();
+$vehicles_url = mc_get_page_url('page-vehicles.php', 'vehicles');
+$contact_url  = mc_get_page_url('page-contact.php', 'contact');
+$showroom_img = get_template_directory_uri() . '/assets/images/showroom-about.jpg';
+?>
+
+<section class="page-header">
     <div class="container">
+        <?php get_template_part('template-parts/breadcrumbs', null, array(
+            'items' => array(
+                array('label' => mc_t('about')),
+            ),
+        )); ?>
         <h1><?php echo esc_html(mc_t('about')); ?></h1>
         <p>
-            <?php echo mc_get_current_lang() === 'ar' 
-                ? 'منصة مغربية شغوفة بعالم السيارات'
-                : 'Une plateforme marocaine passionnée par l\'automobile'; ?>
+            <?php echo esc_html($lang === 'ar'
+                ? 'منصة ومعرض مغربي شغوف بعالم السيارات والتميز.'
+                : 'Un showroom automobile marocain guidé par l\'exigence, la transparence et la passion mécanique.'); ?>
         </p>
     </div>
-</div>
+</section>
 
-<section>
+<section class="mc-section mc-section--ivory">
     <div class="container">
         <div class="about-content">
             <div class="about-image">
-                <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--charcoal),var(--graphite));display:flex;align-items:center;justify-content:center;color:var(--white);font-size:4rem;font-weight:900;">M</div>
+                <img src="<?php echo esc_url($showroom_img); ?>"
+                     alt="<?php echo esc_attr($lang === 'ar' ? 'معرض MatrixCars' : 'Showroom MatrixCars Casablanca'); ?>">
             </div>
-            <div>
-                <h2 style="margin-bottom:20px;">
-                    <?php echo mc_get_current_lang() === 'ar' 
-                        ? 'رؤيتنا' 
-                        : 'Notre vision'; ?>
+
+            <div class="about-copy">
+                <span class="mc-eyebrow"><?php echo esc_html($lang === 'ar' ? 'هويتنا' : 'Identité & Mission'); ?></span>
+                <h2>
+                    <?php echo esc_html($lang === 'ar' ? 'رؤيتنا لعالم السيارات' : 'Notre vision de l\'automobile'); ?>
                 </h2>
-                <p style="color:var(--text-muted);font-size:1.05rem;line-height:1.8;margin-bottom:20px;">
-                    <?php echo mc_get_current_lang() === 'ar' 
+                <p>
+                    <?php echo esc_html($lang === 'ar'
                         ? 'MatrixCars هي منصة مغربية متميزة مخصصة لعالم السيارات. هدفنا هو تقديم تجربة استثنائية لعشاق السيارات، من خلال عرض احترافي وشفاف للسيارات المتاحة.'
-                        : 'MatrixCars est une plateforme marocaine premium dédiée à l\'univers automobile. Notre objectif est d\'offrir une expérience exceptionnelle aux passionnés, à travers une présentation professionnelle et transparente des véhicules disponibles.'; ?>
+                        : 'MatrixCars est née à Casablanca avec une conviction simple : acquérir ou céder un véhicule de standing au Maroc doit être une expérience claire, sereine et irréprochable.'); ?>
                 </p>
-                <p style="color:var(--text-muted);font-size:1.05rem;line-height:1.8;">
-                    <?php echo mc_get_current_lang() === 'ar' 
+                <p>
+                    <?php echo esc_html($lang === 'ar'
                         ? 'نحن نؤمن بأن شراء سيارة يجب أن يكون تجربة سلسة وممتعة. لهذا نعمل على توفير معلومات واضحة، صور احترافية، وخدمة عملاء متميزة.'
-                        : 'Nous croyons que l\'achat d\'une voiture doit être une expérience fluide et agréable. C\'est pourquoi nous nous efforçons de fournir des informations claires, des photos professionnelles et un service client exceptionnel.'; ?>
+                        : 'Chaque véhicule présenté dans notre showroom fait l\'objet d\'une sélection stricte et d\'un contrôle sur 130 points. Nous privilégions la précision des fiches techniques, la transparence historique et le conseil personnalisé.'); ?>
                 </p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+                    <a href="<?php echo esc_url($vehicles_url); ?>" class="btn btn-primary">
+                        <?php echo esc_html(mc_t('explore_vehicles')); ?>
+                        <?php echo mc_icon('arrow-right'); ?>
+                    </a>
+                    <a href="<?php echo esc_url($contact_url); ?>" class="btn btn-outline">
+                        <?php echo esc_html(mc_t('contact')); ?>
+                    </a>
+                </div>
             </div>
         </div>
 
         <div class="values-grid">
-            <?php 
-            $values = [
-                ['num' => '01', 'title_fr' => 'Transparence', 'title_ar' => 'الشفافية', 'desc_fr' => 'Des informations honnêtes et vérifiées.', 'desc_ar' => 'معلومات صادقة ومُتحقق منها.'],
-                ['num' => '02', 'title_fr' => 'Qualité', 'title_ar' => 'الجودة', 'desc_fr' => 'Une sélection rigoureuse des véhicules.', 'desc_ar' => 'اختيار دقيق للسيارات.'],
-                ['num' => '03', 'title_fr' => 'Simplicité', 'title_ar' => 'البساطة', 'desc_fr' => 'Une expérience claire et intuitive.', 'desc_ar' => 'تجربة واضحة وبديهية.'],
-                ['num' => '04', 'title_fr' => 'Confiance', 'title_ar' => 'الثقة', 'desc_fr' => 'Une relation de confiance avec nos clients.', 'desc_ar' => 'علاقة ثقة مع عملائنا.'],
-            ];
+            <?php
+            $values = array(
+                array('num' => '01', 'title_fr' => 'Transparence', 'title_ar' => 'الشفافية', 'desc_fr' => 'Des informations honnêtes, vérifiées et documentées sur chaque véhicule.', 'desc_ar' => 'معلومات صادقة ومُتحقق منها لكل سيارة.'),
+                array('num' => '02', 'title_fr' => 'Qualité', 'title_ar' => 'الجودة', 'desc_fr' => 'Une sélection rigoureuse des modèles, motorisations et finitions.', 'desc_ar' => 'اختيار دقيق للسيارات ومستويات التجهيز.'),
+                array('num' => '03', 'title_fr' => 'Simplicité', 'title_ar' => 'البساطة', 'desc_fr' => 'Un parcours clair pour acheter, rechercher ou vendre votre voiture.', 'desc_ar' => 'مسار واضح وسهل للشراء أو البحث أو البيع.'),
+                array('num' => '04', 'title_fr' => 'Confiance', 'title_ar' => 'الثقة', 'desc_fr' => 'Une relation durable avec nos clients avant, pendant et après la remise des clés.', 'desc_ar' => 'علاقة ثقة مستمرة مع عملائنا في كل مرحلة.'),
+            );
             foreach ($values as $v) : ?>
-                <div class="value-card">
+                <article class="value-card">
                     <div class="num"><?php echo esc_html($v['num']); ?></div>
-                    <h3><?php echo esc_html(mc_get_current_lang() === 'ar' ? $v['title_ar'] : $v['title_fr']); ?></h3>
-                    <p><?php echo esc_html(mc_get_current_lang() === 'ar' ? $v['desc_ar'] : $v['desc_fr']); ?></p>
-                </div>
+                    <h3><?php echo esc_html($lang === 'ar' ? $v['title_ar'] : $v['title_fr']); ?></h3>
+                    <p><?php echo esc_html($lang === 'ar' ? $v['desc_ar'] : $v['desc_fr']); ?></p>
+                </article>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
+
+<?php get_template_part('template-parts/search-cta'); ?>
 
 <?php get_footer(); ?>
