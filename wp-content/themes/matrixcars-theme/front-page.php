@@ -89,7 +89,91 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
 </section>
 
 <!-- 2. MOVING CAR BRAND LOGO SHOWCASE -->
-<?php get_template_part('template-parts/brand-carousel'); ?>
+<!-- <?php get_template_part('template-parts/brand-carousel'); ?> -->
+<!-- SECTION SHOWROOM DES MARQUES (2 RANGÉES) -->
+<section class="mc-brands-showcase">
+    <div class="container">
+        <h3 class="mc-brands-title">MARQUES DISPONIBLES</h3>
+    </div>
+
+    <div class="mc-marquee-wrapper">
+        
+        <!-- Rangée 1 : Marques Populaires -->
+        <div class="mc-marquee-track mc-marquee-track--left">
+            <div class="mc-marquee-content">
+                <?php
+                $brands_row_1 = [
+                    ['name' => 'Mercedes-Benz', 'slug' => 'mercedes'],
+                    ['name' => 'BMW', 'slug' => 'bmw'],
+                    ['name' => 'Audi', 'slug' => 'audi'],
+                    ['name' => 'Volkswagen', 'slug' => 'volkswagen'],
+                    ['name' => 'Toyota', 'slug' => 'toyota'],
+                    ['name' => 'Renault', 'slug' => 'renault'],
+                    ['name' => 'Peugeot', 'slug' => 'peugeot'],
+                    ['name' => 'Citroën', 'slug' => 'citroen'],
+                    ['name' => 'Ford', 'slug' => 'ford'],
+                    ['name' => 'Hyundai', 'slug' => 'hyundai'],
+                    ['name' => 'Kia', 'slug' => 'kia'],
+                    ['name' => 'Nissan', 'slug' => 'nissan'],
+                    ['name' => 'Opel', 'slug' => 'opel'],
+                    ['name' => 'Fiat', 'slug' => 'fiat'],
+                    ['name' => 'Honda', 'slug' => 'honda'],
+                    ['name' => 'Mazda', 'slug' => 'mazda'],
+                    ['name' => 'Suzuki', 'slug' => 'suzuki'],
+                    ['name' => 'Volvo', 'slug' => 'volvo'],
+                ];
+                
+                $loop_brands = array_merge($brands_row_1, $brands_row_1);
+                foreach ($loop_brands as $brand) {
+                    $slug = sanitize_title($brand['name']);
+                    $catalog_url = add_query_arg('brand', $slug, home_url('/vehicles/'));
+                    echo '<a href="' . esc_url($catalog_url) . '" class="mc-brand-item">';
+                    echo '<img src="https://cdn.simpleicons.org/' . esc_attr($brand['slug']) . '/FFFFFF" alt="' . esc_attr($brand['name']) . '" loading="lazy" onerror="this.style.display=\'none\'">';
+                    echo '</a>';
+                }
+                ?>
+            </div>
+        </div>
+
+        <!-- Rangée 2 : Premium + Luxe -->
+        <div class="mc-marquee-track mc-marquee-track--right">
+            <div class="mc-marquee-content">
+                <?php
+                $brands_row_2 = [
+                    ['name' => 'Porsche', 'slug' => 'porsche'],
+                    ['name' => 'Lexus', 'slug' => 'lexus'],
+                    ['name' => 'Land Rover', 'slug' => 'landrover'],
+                    ['name' => 'Jaguar', 'slug' => 'jaguar'],
+                    ['name' => 'Tesla', 'slug' => 'tesla'],
+                    ['name' => 'Ferrari', 'slug' => 'ferrari'],
+                    ['name' => 'Lamborghini', 'slug' => 'lamborghini'],
+                    ['name' => 'Bentley', 'slug' => 'bentley'],
+                    ['name' => 'Rolls-Royce', 'slug' => 'rollsroyce'],
+                    ['name' => 'Maserati', 'slug' => 'maserati'],
+                    ['name' => 'Aston Martin', 'slug' => 'astonmartin'],
+                    ['name' => 'McLaren', 'slug' => 'mclaren'],
+                    ['name' => 'Bugatti', 'slug' => 'bugatti'],
+                    ['name' => 'Alfa Romeo', 'slug' => 'alfaromeo'],
+                    ['name' => 'Mini', 'slug' => 'mini'],
+                    ['name' => 'Jeep', 'slug' => 'jeep'],
+                    ['name' => 'Subaru', 'slug' => 'subaru'],
+                    ['name' => 'Chevrolet', 'slug' => 'chevrolet'],
+                ];
+                
+                $loop_brands = array_merge($brands_row_2, $brands_row_2);
+                foreach ($loop_brands as $brand) {
+                    $slug = sanitize_title($brand['name']);
+                    $catalog_url = add_query_arg('brand', $slug, home_url('/vehicles/'));
+                    echo '<a href="' . esc_url($catalog_url) . '" class="mc-brand-item">';
+                    echo '<img src="https://cdn.simpleicons.org/' . esc_attr($brand['slug']) . '/FFFFFF" alt="' . esc_attr($brand['name']) . '" loading="lazy" onerror="this.style.display=\'none\'">';
+                    echo '</a>';
+                }
+                ?>
+            </div>
+        </div>
+
+    </div>
+</section>
 
 <!-- 3. FEATURED VEHICLES -->
 <?php
