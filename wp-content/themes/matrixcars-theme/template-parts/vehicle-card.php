@@ -18,7 +18,7 @@ $title_text = trim($specs['brand'] . ' ' . $specs['model']);
 if ($title_text === '') {
     $title_text = get_the_title($post_id);
 }
-$price_str  = mc_vehicle_price($post_id);
+$price_html = mc_vehicle_price_html($post_id);
 ?>
 <article class="vehicle-card" data-reveal>
     <a href="<?php echo esc_url($permalink); ?>" class="vehicle-card-image" aria-label="<?php echo esc_attr($title_text); ?>">
@@ -71,7 +71,7 @@ $price_str  = mc_vehicle_price($post_id);
             <?php if ($specs['mileage'] !== '') : ?>
                 <div class="spec-item" title="<?php echo esc_attr(mc_t('mileage')); ?>">
                     <?php echo mc_icon('gauge'); ?>
-                    <strong><?php echo esc_html(mc_format_number($specs['mileage']) . ' ' . mc_t('km')); ?></strong>
+                    <strong><?php echo mc_format_quantity_html($specs['mileage'], mc_t('km')); ?></strong>
                 </div>
             <?php endif; ?>
 
@@ -92,7 +92,7 @@ $price_str  = mc_vehicle_price($post_id);
 
         <div class="vehicle-card-footer">
             <div class="vehicle-price">
-                <?php echo $price_str ? esc_html($price_str) : esc_html(mc_t('contact')); ?>
+                <?php echo $price_html !== '' ? $price_html : esc_html(mc_t('contact')); ?>
             </div>
             <a href="<?php echo esc_url($permalink); ?>" class="btn-details">
                 <span><?php echo esc_html(mc_t('view_details')); ?></span>

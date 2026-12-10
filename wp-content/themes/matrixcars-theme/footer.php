@@ -7,7 +7,8 @@ $sell_url     = mc_get_page_url('page-sell-your-car.php', 'sell-your-car');
 $exp_url      = mc_get_page_url('page-our-expertise.php', 'our-expertise');
 $about_url    = mc_get_page_url('page-about-us.php', 'about-us');
 $contact_url  = mc_get_page_url('page-contact.php', 'contact');
-$privacy_url  = get_privacy_policy_url() ?: $contact_url;
+$privacy_url  = mc_get_page_url('page-politique-confidentialite.php', 'politique-confidentialite');
+$legal_url    = mc_get_page_url('page-mentions-legales.php', 'mentions-legales');
 ?>
 </main>
 
@@ -66,7 +67,7 @@ $privacy_url  = get_privacy_policy_url() ?: $contact_url;
                 <h3><?php echo esc_html(mc_t('contact')); ?></h3>
                 <ul>
                     <?php if ($phone = mc_get_setting('contact_phone')) : ?>
-                        <li><a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>"><?php echo esc_html($phone); ?></a></li>
+                        <li><a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>" dir="ltr"><?php echo esc_html($phone); ?></a></li>
                     <?php endif; ?>
                     <?php if ($email = mc_get_setting('contact_email')) : ?>
                         <li><a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></li>
@@ -83,11 +84,11 @@ $privacy_url  = get_privacy_policy_url() ?: $contact_url;
 
         <div class="footer-bottom">
             <div>&copy; <?php echo esc_html(date('Y')); ?> <?php echo esc_html($site_name); ?>. <?php echo esc_html(mc_t('copyright')); ?>.</div>
-            <div>
+            <nav class="footer-legal-nav" aria-label="<?php echo esc_attr(mc_t('legal_nav_label')); ?>">
+                <a href="<?php echo esc_url($legal_url); ?>"><?php echo esc_html(mc_t('legal_notice')); ?></a>
+                <span aria-hidden="true">·</span>
                 <a href="<?php echo esc_url($privacy_url); ?>"><?php echo esc_html(mc_t('privacy')); ?></a>
-                <span aria-hidden="true"> · </span>
-                <a href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html(mc_t('terms')); ?></a>
-            </div>
+            </nav>
         </div>
     </div>
 </footer>

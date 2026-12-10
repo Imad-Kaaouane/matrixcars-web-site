@@ -84,6 +84,10 @@ function mc_get_page_url($template, $fallback_slug) {
     if (!empty($pages)) {
         return get_permalink($pages[0]->ID);
     }
+    $by_path = get_page_by_path(ltrim($fallback_slug, '/'));
+    if ($by_path && $by_path->post_status === 'publish') {
+        return get_permalink($by_path->ID);
+    }
     return home_url('/' . ltrim($fallback_slug, '/') . '/');
 }
 
@@ -95,17 +99,50 @@ if (!function_exists('mc_format_number')) {
         if ($num === '' || $num === null) {
             return '';
         }
-        return number_format((float) $num, 0, ',', ' ');
+        if (is_string($num)) {
+            $num = str_replace(array(' ', "\xC2\xA0", "\xE2\x80\xAF"), '', trim($num));
+            if ($num === '') {
+                return '';
+            }
+            $num = str_replace(',', '.', $num);
+        }
+        $formatted = number_format((float) $num, 0, ',', ' ');
+        // Use non-breaking space (BiDi class CS) so thousands groups stay bound in RTL & never wrap
+        return str_replace(' ', "\xC2\xA0", $formatted);
+    }
+}
+
+if (!function_exists('mc_format_quantity_html')) {
+    function mc_format_quantity_html($num, $unit = '') {
+        $formatted = mc_format_number($num);
+        if ($formatted === '') {
+            return '';
+        }
+        $html = '<bdi dir="ltr" class="mc-num">' . esc_html($formatted) . '</bdi>';
+        if ($unit !== '') {
+            $html .= ' <span class="mc-unit">' . esc_html($unit) . '</span>';
+        }
+        return $html;
     }
 }
 
 if (!function_exists('mc_vehicle_price')) {
     function mc_vehicle_price($post_id) {
         $price = get_post_meta($post_id, '_mc_price', true);
-        if (!$price) {
+        if ($price === '' || $price === null || (float) $price <= 0) {
             return '';
         }
         return mc_format_number($price) . ' ' . mc_t('dh');
+    }
+}
+
+if (!function_exists('mc_vehicle_price_html')) {
+    function mc_vehicle_price_html($post_id) {
+        $price = get_post_meta($post_id, '_mc_price', true);
+        if ($price === '' || $price === null || (float) $price <= 0) {
+            return '';
+        }
+        return mc_format_quantity_html($price, mc_t('dh'));
     }
 }
 
@@ -227,7 +264,9 @@ if (!function_exists('mc_t')) {
             'why_choose' => array('fr' => 'L\'exigence MatrixCars', 'ar' => 'معايير MatrixCars'),
             'latest_vehicles' => array('fr' => 'Dernières arrivées', 'ar' => 'أحدث الوصولات'),
             'all_vehicles' => array('fr' => 'Voir tout le catalogue', 'ar' => 'عرض كل السيارات'),
-            'privacy' => array('fr' => 'Confidentialité', 'ar' => 'سياسة الخصوصية'),
+            'privacy' => array('fr' => 'Politique de confidentialité', 'ar' => 'سياسة الخصوصية'),
+            'legal_notice' => array('fr' => 'Mentions légales', 'ar' => 'الإشعارات القانونية'),
+            'legal_nav_label' => array('fr' => 'Informations légales', 'ar' => 'المعلومات القانونية'),
             'terms' => array('fr' => 'Mentions & Conditions', 'ar' => 'الشروط العامة'),
             'copyright' => array('fr' => 'Tous droits réservés', 'ar' => 'جميع الحقوق محفوظة'),
             'min' => array('fr' => 'Min', 'ar' => 'الأدنى'),
@@ -337,6 +376,36 @@ if (!function_exists('mc_t')) {
             'brands_showcase_title' => array('fr' => 'Découvrez les plus grandes marques automobiles', 'ar' => 'اكتشف أرقى العلامات التجارية للسيارات في العالم'),
             'brands_showcase_aria' => array('fr' => 'Galerie des marques automobiles représentées', 'ar' => 'شريط العلامات التجارية للسيارات'),
             'brands_filter_aria' => array('fr' => 'Filtrer le catalogue par marque :', 'ar' => 'تصفية الكتالوج حسب الماركة:'),
+            // Legal Pages (Privacy Policy & Legal Notice)
+            'privacy_eyebrow' => array('fr' => 'Protection des données · Loi 09-08', 'ar' => 'حماية المعطيات الشخصية · القانون 09-08'),
+            'privacy_subtitle' => array('fr' => 'Comment nous traitons vos données personnelles.', 'ar' => 'كيف نتعامل مع معطياتكم الشخصية.'),
+            'privacy_intro' => array('fr' => 'MatrixCars s\'engage à respecter la confidentialité des données personnelles communiquées par ses visiteurs et clients.', 'ar' => 'تلتزم MatrixCars باحترام خصوصية المعطيات الشخصية التي يقدمها زوارها وعملاؤها.'),
+            'privacy_h_data' => array('fr' => 'Données collectées et finalité', 'ar' => 'المعطيات المجمعة والغرض منها'),
+            'privacy_p_data' => array('fr' => 'Les informations collectées via les formulaires de contact, de demande de renseignements ou de vente de véhicules sont utilisées uniquement pour le traitement et le suivi des demandes.', 'ar' => 'تُستخدم المعلومات التي يتم جمعها عبر استمارات الاتصال أو طلبات المعلومات أو بيع السيارات حصرياً لمعالجة الطلبات وتتبعها.'),
+            'privacy_h_retention' => array('fr' => 'Durée de conservation', 'ar' => 'مدة الاحتفاظ بالمعطيات'),
+            'privacy_p_retention' => array('fr' => 'Les données personnelles sont conservées pendant la durée nécessaire au traitement des demandes et conformément à la législation applicable.', 'ar' => 'يتم الاحتفاظ بالمعطيات الشخصية للمدة اللازمة لمعالجة الطلبات ووفقاً للتشريعات المعمول بها.'),
+            'privacy_h_third' => array('fr' => 'Communication à des tiers', 'ar' => 'مشاركة المعطيات مع أطراف ثالثة'),
+            'privacy_p_third' => array('fr' => 'Vos données personnelles ne sont ni vendues ni communiquées à des tiers à des fins commerciales.', 'ar' => 'لا يتم بيع معطياتكم الشخصية أو نقلها إلى أي أطراف ثالثة لأغراض تجارية.'),
+            'privacy_h_rights' => array('fr' => 'Vos droits', 'ar' => 'حقوقكم'),
+            'privacy_p_rights' => array('fr' => 'Conformément à la législation marocaine relative à la protection des données personnelles, notamment la loi 09-08, vous pouvez demander l\'accès, la rectification ou l\'opposition au traitement de vos données dans les conditions prévues par la loi, en écrivant à :', 'ar' => 'وفقاً للتشريع المغربي المتعلق بحماية المعطيات الشخصية، ولا سيما القانون رقم 09-08، يمكنكم طلب الولوج إلى معطياتكم أو تصحيحها أو التعرض على معالجتها ضمن الشروط المنصوص عليها قانوناً، وذلك عبر مراسلتنا على البريد الإلكتروني:'),
+            'privacy_email_placeholder' => array('fr' => '[Votre adresse e-mail]', 'ar' => '[عنوان بريدكم الإلكتروني]'),
+            'legal_eyebrow' => array('fr' => 'Informations réglementaires', 'ar' => 'المعلومات التنظيمية'),
+            'legal_subtitle' => array('fr' => 'Informations légales relatives au site MatrixCars.', 'ar' => 'المعلومات القانونية المتعلقة بموقع MatrixCars.'),
+            'legal_h_publisher' => array('fr' => 'Éditeur du site', 'ar' => 'ناشر الموقع'),
+            'legal_p_publisher' => array('fr' => 'Le site MatrixCars est édité sous le nom commercial <strong>MatrixCars</strong>, spécialisé dans la présentation et la commercialisation de véhicules automobiles.', 'ar' => 'يُدار موقع MatrixCars تحت الاسم التجاري <strong>MatrixCars</strong>، المتخصص في عرض وتسويق السيارات.'),
+            'legal_label_address' => array('fr' => 'Adresse :', 'ar' => 'العنوان :'),
+            'legal_label_email' => array('fr' => 'E-mail :', 'ar' => 'البريد الإلكتروني :'),
+            'legal_label_phone' => array('fr' => 'Téléphone :', 'ar' => 'الهاتف :'),
+            'legal_address_placeholder' => array('fr' => '[Adresse professionnelle], Casablanca – Maroc.', 'ar' => '[العنوان المهني]، الدار البيضاء – المغرب.'),
+            'legal_email_placeholder' => array('fr' => '[Adresse e-mail]', 'ar' => '[البريد الإلكتروني]'),
+            'legal_phone_placeholder' => array('fr' => '[Numéro de téléphone]', 'ar' => '[رقم الهاتف]'),
+            'legal_h_vehicles' => array('fr' => 'Informations sur les véhicules', 'ar' => 'المعلومات الخاصة بالسيارات'),
+            'legal_p_vehicles' => array('fr' => 'Les informations relatives aux véhicules présentés sur le site sont communiquées à titre indicatif et peuvent évoluer, notamment concernant les prix, les caractéristiques et la disponibilité des véhicules.', 'ar' => 'تُقدّم المعلومات المتعلقة بالسيارات المعروضة في الموقع على سبيل الاسترشاد فقط، وقد تخضع للتغيير، لا سيما فيما يخص الأسعار والمواصفات وتوفر السيارات.'),
+            'legal_h_ip' => array('fr' => 'Propriété intellectuelle', 'ar' => 'الملكية الفكرية'),
+            'legal_p_ip_1' => array('fr' => 'Les contenus, textes, visuels, éléments graphiques et identité visuelle du site MatrixCars sont protégés par les droits de propriété intellectuelle et ne peuvent être reproduits sans autorisation.', 'ar' => 'تخضع جميع المحتويات والنصوص والصور والعناصر الرسومية والهوية البصرية لموقع MatrixCars للحماية بموجب حقوق الملكية الفكرية، ولا يجوز نسخها أو استنساخها دون إذن مسبق.'),
+            'legal_p_ip_2' => array('fr' => 'Les marques et logos des constructeurs automobiles restent la propriété de leurs détenteurs respectifs.', 'ar' => 'تظل العلامات التجارية وشعارات مصنعي السيارات ملكاً لأصحابها المعنيين.'),
+            'legal_h_law' => array('fr' => 'Droit applicable', 'ar' => 'القانون المطبق'),
+            'legal_p_law' => array('fr' => 'Le site MatrixCars est soumis au droit marocain.', 'ar' => 'يخضع موقع MatrixCars للقانون المغربي.'),
         );
 
         $lang = mc_get_current_lang();
@@ -875,3 +944,172 @@ function mc_ajax_get_models() {
 }
 add_action('wp_ajax_mc_get_models', 'mc_ajax_get_models');
 add_action('wp_ajax_nopriv_mc_get_models', 'mc_ajax_get_models');
+
+// ============================================
+// LEGAL PAGES AUTO-PROVISIONING & SEO META
+// ============================================
+function mc_find_existing_legal_page($slug, $template) {
+    $by_path = get_page_by_path($slug, OBJECT, 'page');
+    if ($by_path && $by_path->post_status !== 'trash') {
+        return $by_path;
+    }
+
+    $by_template = get_posts(array(
+        'post_type'      => 'page',
+        'post_status'    => array('publish', 'draft', 'pending', 'private'),
+        'meta_key'       => '_wp_page_template',
+        'meta_value'     => $template,
+        'posts_per_page' => 1,
+        'no_found_rows'  => true,
+    ));
+
+    return !empty($by_template) ? $by_template[0] : null;
+}
+
+function mc_ensure_legal_pages() {
+    if (get_option('mc_legal_pages_version') === '1.0') {
+        return;
+    }
+
+    $raw_addr  = trim((string) mc_get_setting('address'));
+    $raw_email = trim((string) mc_get_setting('contact_email'));
+    $raw_phone = trim((string) mc_get_setting('contact_phone'));
+
+    if ($raw_addr !== '') {
+        $addr_lower = function_exists('mb_strtolower') ? mb_strtolower($raw_addr, 'UTF-8') : strtolower($raw_addr);
+        if (strpos($addr_lower, 'maroc') !== false) {
+            $addr_text = $raw_addr . '.';
+        } elseif (strpos($addr_lower, 'casablanca') !== false) {
+            $addr_text = $raw_addr . ' – Maroc.';
+        } else {
+            $addr_text = $raw_addr . ', Casablanca – Maroc.';
+        }
+    } else {
+        $addr_text = '[Adresse professionnelle], Casablanca – Maroc.';
+    }
+
+    $privacy_email = ($raw_email !== '' && is_email($raw_email)) ? $raw_email : '[Votre adresse e-mail]';
+    $legal_email   = ($raw_email !== '' && is_email($raw_email)) ? $raw_email : '[Adresse e-mail]';
+    $legal_phone   = $raw_phone !== '' ? $raw_phone : '[Numéro de téléphone]';
+
+    $privacy_content = "<p><em>Comment nous traitons vos données personnelles.</em></p>\n"
+        . "<p>MatrixCars s'engage à respecter la confidentialité des données personnelles communiquées par ses visiteurs et clients.</p>\n"
+        . "<h3>Données collectées et finalité</h3>\n"
+        . "<p>Les informations collectées via les formulaires de contact, de demande de renseignements ou de vente de véhicules sont utilisées uniquement pour le traitement et le suivi des demandes.</p>\n"
+        . "<h3>Durée de conservation</h3>\n"
+        . "<p>Les données personnelles sont conservées pendant la durée nécessaire au traitement des demandes et conformément à la législation applicable.</p>\n"
+        . "<h3>Communication à des tiers</h3>\n"
+        . "<p>Vos données personnelles ne sont ni vendues ni communiquées à des tiers à des fins commerciales.</p>\n"
+        . "<h3>Vos droits</h3>\n"
+        . "<p>Conformément à la législation marocaine relative à la protection des données personnelles, notamment la loi 09-08, vous pouvez demander l'accès, la rectification ou l'opposition au traitement de vos données dans les conditions prévues par la loi, en écrivant à :</p>\n"
+        . "<p>" . esc_html($privacy_email) . "</p>";
+
+    $legal_content = "<p><em>Informations légales relatives au site MatrixCars.</em></p>\n"
+        . "<h3>Éditeur du site</h3>\n"
+        . "<p>Le site MatrixCars est édité sous le nom commercial <strong>MatrixCars</strong>, spécialisé dans la présentation et la commercialisation de véhicules automobiles.</p>\n"
+        . "<p>Adresse : " . esc_html($addr_text) . "</p>\n"
+        . "<p>E-mail : " . esc_html($legal_email) . "</p>\n"
+        . "<p>Téléphone : " . esc_html($legal_phone) . "</p>\n"
+        . "<h3>Informations sur les véhicules</h3>\n"
+        . "<p>Les informations relatives aux véhicules présentés sur le site sont communiquées à titre indicatif et peuvent évoluer, notamment concernant les prix, les caractéristiques et la disponibilité des véhicules.</p>\n"
+        . "<h3>Propriété intellectuelle</h3>\n"
+        . "<p>Les contenus, textes, visuels, éléments graphiques et identité visuelle du site MatrixCars sont protégés par les droits de propriété intellectuelle et ne peuvent être reproduits sans autorisation.</p>\n"
+        . "<p>Les marques et logos des constructeurs automobiles restent la propriété de leurs détenteurs respectifs.</p>\n"
+        . "<h3>Droit applicable</h3>\n"
+        . "<p>Le site MatrixCars est soumis au droit marocain.</p>";
+
+    $pages_spec = array(
+        array(
+            'slug'     => 'politique-confidentialite',
+            'title'    => 'Politique de confidentialité',
+            'template' => 'page-politique-confidentialite.php',
+            'content'  => $privacy_content,
+            'privacy'  => true,
+        ),
+        array(
+            'slug'     => 'mentions-legales',
+            'title'    => 'Mentions légales',
+            'template' => 'page-mentions-legales.php',
+            'content'  => $legal_content,
+            'privacy'  => false,
+        ),
+    );
+
+    $created_any = false;
+
+    foreach ($pages_spec as $spec) {
+        $existing = mc_find_existing_legal_page($spec['slug'], $spec['template']);
+
+        if ($existing) {
+            $post_id = (int) $existing->ID;
+            wp_update_post(array(
+                'ID'           => $post_id,
+                'post_title'   => $spec['title'],
+                'post_name'    => $spec['slug'],
+                'post_status'  => 'publish',
+                'post_content' => (trim((string) $existing->post_content) === '' || strpos($existing->post_content, 'Suggested text:') !== false)
+                    ? $spec['content']
+                    : $existing->post_content,
+            ));
+        } else {
+            $post_id = wp_insert_post(array(
+                'post_type'    => 'page',
+                'post_status'  => 'publish',
+                'post_title'   => $spec['title'],
+                'post_name'    => $spec['slug'],
+                'post_content' => $spec['content'],
+            ));
+            $created_any = true;
+        }
+
+        if ($post_id && !is_wp_error($post_id)) {
+            update_post_meta($post_id, '_wp_page_template', $spec['template']);
+            if (!empty($spec['privacy'])) {
+                update_option('wp_page_for_privacy_policy', $post_id);
+            }
+        }
+    }
+
+    if ($created_any) {
+        flush_rewrite_rules(false);
+    }
+
+    update_option('mc_legal_pages_version', '1.0', true);
+}
+add_action('init', 'mc_ensure_legal_pages', 25);
+
+function mc_legal_document_title($title_parts) {
+    if (mc_get_current_lang() !== 'ar') {
+        return $title_parts;
+    }
+
+    if (is_page_template('page-politique-confidentialite.php') || is_page('politique-confidentialite')) {
+        $title_parts['title'] = mc_t('privacy');
+    } elseif (is_page_template('page-mentions-legales.php') || is_page('mentions-legales')) {
+        $title_parts['title'] = mc_t('legal_notice');
+    }
+
+    return $title_parts;
+}
+add_filter('document_title_parts', 'mc_legal_document_title');
+
+function mc_legal_meta_description() {
+    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION')) {
+        return;
+    }
+
+    $lang = mc_get_current_lang();
+
+    if (is_page_template('page-politique-confidentialite.php') || is_page('politique-confidentialite')) {
+        $desc = $lang === 'ar'
+            ? 'سياسة الخصوصية لموقع MatrixCars: كيف نعالج ونحمي معطياتكم الشخصية وفقاً للقانون رقم 09-08 بالمغرب.'
+            : 'Politique de confidentialité de MatrixCars : comment nous traitons et protégeons vos données personnelles conformément à la loi 09-08 au Maroc.';
+        echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+    } elseif (is_page_template('page-mentions-legales.php') || is_page('mentions-legales')) {
+        $desc = $lang === 'ar'
+            ? 'الإشعارات القانونية لموقع MatrixCars: ناشر الموقع، المعلومات الخاصة بالسيارات، الملكية الفكرية والقانون المغربي المطبق.'
+            : 'Mentions légales du site MatrixCars : éditeur du site, informations sur les véhicules, propriété intellectuelle et droit marocain applicable.';
+        echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+    }
+}
+add_action('wp_head', 'mc_legal_meta_description', 2);

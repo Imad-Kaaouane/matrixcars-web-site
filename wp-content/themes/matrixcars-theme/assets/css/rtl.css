@@ -58,3 +58,18 @@ body.lang-ar .mc-lightbox__nav svg {
 body.lang-ar .specs-table-row .value {
     text-align: left;
 }
+
+body.lang-ar .mc-legal-section h2,
+body.lang-ar .vehicle-price,
+body.lang-ar .vehicle-detail-price {
+    letter-spacing: 0;
+}
+
+body.lang-ar .vehicle-price,
+body.lang-ar .vehicle-detail-price {
+    font-family: var(--mc-font-arabic);
+}
+
+body.lang-ar .mc-num {
+    font-family: var(--mc-font-display);
+}

@@ -46,20 +46,26 @@ foreach ($chip_labels as $param => $label) {
     if (!empty($filter_args[$param])) {
         $raw_val = $filter_args[$param];
         $display = $raw_val;
+        $html = esc_html($display);
         if (isset($tax_lookup[$param]) && is_numeric($raw_val)) {
             $term = get_term(intval($raw_val), $tax_lookup[$param]);
             if ($term && !is_wp_error($term)) {
                 $display = $term->name;
+                $html    = esc_html($display);
             }
         } elseif ($param === 'status') {
             $display = mc_vehicle_status_label($raw_val);
+            $html    = esc_html($display);
         } elseif (in_array($param, array('price_min', 'price_max'), true)) {
             $display = mc_format_number($raw_val) . ' ' . mc_t('dh');
+            $html    = mc_format_quantity_html($raw_val, mc_t('dh'));
         } elseif (in_array($param, array('mileage_min', 'mileage_max'), true)) {
             $display = mc_format_number($raw_val) . ' ' . mc_t('km');
+            $html    = mc_format_quantity_html($raw_val, mc_t('km'));
         }
         $active_chips[] = array(
             'label'      => $label . ': ' . $display,
+            'html'       => esc_html($label . ': ') . $html,
             'remove_url' => remove_query_arg($param),
         );
     }
@@ -292,7 +298,7 @@ $pagination_add_args = array_filter(array(
             <div class="active-filters" aria-label="<?php echo esc_attr(mc_t('filters')); ?>">
                 <?php foreach ($active_chips as $chip) : ?>
                     <span class="filter-chip">
-                        <span><?php echo esc_html($chip['label']); ?></span>
+                        <span><?php echo $chip['html']; ?></span>
                         <a href="<?php echo esc_url($chip['remove_url']); ?>" aria-label="<?php echo esc_attr(mc_t('remove') . ' ' . $chip['label']); ?>">&times;</a>
                     </span>
                 <?php endforeach; ?>

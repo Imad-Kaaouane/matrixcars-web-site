@@ -53,7 +53,10 @@ foreach ($gallery_ids as $gid) {
         </div>
 
         <div class="vehicle-detail-price">
-            <?php echo esc_html(mc_vehicle_price($post_id)); ?>
+            <?php
+            $price_html = mc_vehicle_price_html($post_id);
+            echo $price_html !== '' ? $price_html : esc_html(mc_t('contact'));
+            ?>
             <small><?php echo esc_html(mc_t('ttc')); ?></small>
         </div>
     </div>
@@ -151,12 +154,16 @@ foreach ($gallery_ids as $gid) {
                         continue;
                     }
                     if ($key === 'mileage') {
-                        $val = mc_format_number($val) . ' ' . mc_t('km');
+                        $val_html = mc_format_quantity_html($val, mc_t('km'));
+                    } elseif (in_array($key, array('year', 'doors', 'engine', 'power'), true)) {
+                        $val_html = '<bdi dir="ltr" class="mc-num">' . esc_html($val) . '</bdi>';
+                    } else {
+                        $val_html = esc_html($val);
                     }
                     ?>
                     <div class="specs-table-row">
                         <span class="label"><?php echo esc_html($label); ?></span>
-                        <span class="value"><?php echo esc_html($val); ?></span>
+                        <span class="value"><?php echo $val_html; ?></span>
                     </div>
                 <?php endforeach; ?>
             </div>

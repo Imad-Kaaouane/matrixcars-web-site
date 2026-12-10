@@ -72,11 +72,11 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
                 <label for="heroBudgetSelect"><?php echo esc_html(mc_t('budget_max')); ?></label>
                 <select id="heroBudgetSelect" name="price_max">
                     <option value=""><?php echo esc_html(mc_t('max')); ?></option>
-                    <option value="200000">200 000 <?php echo esc_html(mc_t('dh')); ?></option>
-                    <option value="350000">350 000 <?php echo esc_html(mc_t('dh')); ?></option>
-                    <option value="500000">500 000 <?php echo esc_html(mc_t('dh')); ?></option>
-                    <option value="750000">750 000 <?php echo esc_html(mc_t('dh')); ?></option>
-                    <option value="1000000">1 000 000 <?php echo esc_html(mc_t('dh')); ?></option>
+                    <?php foreach (array(200000, 350000, 500000, 750000, 1000000) as $budget_step) : ?>
+                        <option value="<?php echo esc_attr($budget_step); ?>">
+                            <?php echo esc_html(mc_format_number($budget_step) . ' ' . mc_t('dh')); ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
             </div>
 

@@ -1846,6 +1846,12 @@ body.lang-ar .mc-category-tile__count {
     cursor: zoom-in;
 }
 
+.mc-num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+}
+
 .gallery-counter {
     position: absolute;
     bottom: 14px;
@@ -1856,6 +1862,8 @@ body.lang-ar .mc-category-tile__count {
     border-radius: var(--mc-radius-sm);
     font-family: var(--mc-font-mono);
     font-size: 0.8rem;
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .gallery-expand {
@@ -2801,6 +2809,106 @@ body.lang-ar .contact-list h3 {
     margin: 28px 0 12px;
 }
 
+/* Legal Documents Layout */
+.mc-page-subtitle {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    max-width: 620px;
+}
+
+.mc-legal-doc {
+    max-width: 780px;
+    margin-inline: auto;
+    background-color: var(--mc-surface);
+    border: 1px solid var(--mc-border);
+    border-top: 2px solid var(--mc-accent);
+    border-radius: var(--mc-radius);
+    padding: clamp(24px, 4.5vw, 52px);
+    box-shadow: var(--mc-shadow-sm);
+}
+
+.mc-legal-intro {
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    line-height: 1.75;
+    color: var(--mc-ink);
+    padding-bottom: clamp(20px, 3vw, 28px);
+    margin-bottom: 0;
+}
+
+.mc-legal-section {
+    padding-top: clamp(20px, 3vw, 28px);
+    margin-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--mc-border);
+}
+
+.mc-legal-section--first {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+}
+
+.mc-legal-section h2 {
+    font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--mc-ink);
+    margin-bottom: 12px;
+}
+
+.mc-legal-section p {
+    color: var(--mc-ink-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mc-legal-section p:last-child {
+    margin-bottom: 0;
+}
+
+.mc-legal-section a,
+.mc-legal-contact-line a {
+    color: var(--mc-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color var(--mc-transition);
+}
+
+.mc-legal-section a:hover,
+.mc-legal-contact-line a:hover {
+    color: var(--mc-accent-hover);
+}
+
+.mc-legal-meta {
+    margin-top: 16px;
+    padding: 16px 20px;
+    background-color: var(--mc-canvas);
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-sm);
+}
+
+.mc-legal-meta p {
+    margin-bottom: 8px;
+}
+
+.mc-legal-meta p:last-child {
+    margin-bottom: 0;
+}
+
+.mc-legal-placeholder {
+    font-family: var(--mc-font-mono);
+    font-size: 0.92rem;
+    color: var(--mc-ink-muted);
+}
+
+body.lang-ar .mc-legal-placeholder {
+    font-family: var(--mc-font-arabic);
+}
+
 /* ============================================
    14. FOOTER & FLOATING WHATSAPP
    ============================================ */
@@ -2904,6 +3012,25 @@ body.lang-ar .footer-col h3 {
 
 .footer-bottom a:hover {
     color: var(--mc-surface);
+}
+
+.footer-legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+.footer-legal-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color var(--mc-transition);
+}
+
+.footer-legal-nav a:hover {
+    color: var(--mc-accent-light);
 }
 
 /* Floating WhatsApp Button (respects safe-area-inset) */

@@ -37,7 +37,7 @@ $wa_url = mc_get_whatsapp_url($lang === 'ar' ? 'مرحبا، أود التواص
                             <div class="contact-icon"><?php echo mc_icon('phone'); ?></div>
                             <div>
                                 <h3><?php echo esc_html(mc_t('phone')); ?></h3>
-                                <p><a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>"><?php echo esc_html($phone); ?></a></p>
+                                <p><a href="tel:<?php echo esc_attr(preg_replace('/\s+/', '', $phone)); ?>" dir="ltr"><?php echo esc_html($phone); ?></a></p>
                             </div>
                         </li>
                     <?php endif; ?>
@@ -47,7 +47,7 @@ $wa_url = mc_get_whatsapp_url($lang === 'ar' ? 'مرحبا، أود التواص
                             <div class="contact-icon"><?php echo mc_icon('whatsapp'); ?></div>
                             <div>
                                 <h3>WhatsApp</h3>
-                                <p><a href="<?php echo esc_url($wa_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($wa_raw); ?></a></p>
+                                <p><a href="<?php echo esc_url($wa_url); ?>" target="_blank" rel="noopener noreferrer" dir="ltr"><?php echo esc_html($wa_raw); ?></a></p>
                             </div>
                         </li>
                     <?php endif; ?>
