@@ -563,6 +563,57 @@ function mc_icon($name) {
     return isset($icons[$name]) ? $icons[$name] : '';
 }
 
+/**
+ * Distinct bespoke vector side-profile silhouette SVG per vehicle body type.
+ */
+function mc_body_type_icon($term_or_slug) {
+    $raw = '';
+    if (is_object($term_or_slug)) {
+        $raw = ($term_or_slug->slug ?? '') . ' ' . ($term_or_slug->name ?? '');
+    } else {
+        $raw = (string) $term_or_slug;
+    }
+    $key = strtolower(remove_accents($raw));
+
+    $silhouettes = array(
+        'suv' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5h4.5m11 0h25m11 0H62l.8-5.2c.2-1.8-1.2-3.4-3-4l-4.5-1.4-4-6.2C50.4 1.6 49 1 47.4 1H23.5c-2.2 0-4.2 1-5.5 2.7L12.5 11H7.2C5.2 11 3.8 12.6 4 14.5l1 5z"/><path d="M22.5 4.2h12.2v6.6H16l5-5.6c.4-.6 1-1 1.5-1zm15.2 0h9.4c1 0 1.8.5 2.4 1.3l3.3 5.3H37.7V4.2z"/><path d="M23 1h23" stroke-width="1.1"/><circle cx="15" cy="20.5" r="5" fill="var(--mc-surface)"/><circle cx="15" cy="20.5" r="2" stroke-width="1.2"/><circle cx="51" cy="20.5" r="5" fill="var(--mc-surface)"/><circle cx="51" cy="20.5" r="2" stroke-width="1.2"/></svg>',
+        'berline' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h4m10.5 0h27.5m10.5 0h4.5l1-4.5c.2-1.8-1.1-3.4-2.9-3.9L52.5 10l-7.2-5.4C43.7 3.5 41.7 3 39.7 3H25.2c-2.2 0-4.3.9-5.8 2.4L13.5 11.2 7 12.6c-1.8.4-3 2-3 3.9L5 20z"/><path d="M24.8 5.4h11v5.8H17.5l5.4-5c.5-.5 1.2-.8 1.9-.8zm13.8 0h1.4c1.3 0 2.5.4 3.5 1.1l5.5 4.7H38.6V5.4z"/><circle cx="14.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="14.5" cy="20.5" r="1.8" stroke-width="1.2"/><circle cx="52.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="52.5" cy="20.5" r="1.8" stroke-width="1.2"/></svg>',
+        'citadine' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 20h3.5m10 0h21m10 0h4l1-6.5c.3-2-.7-4-2.3-5.2L51.5 4.2C50 3.2 48.2 2.8 46.4 2.8H29.5c-2.3 0-4.4 1.1-5.8 2.9l-4.9 6.3-6.4 1.4c-1.8.4-3 2-3 3.8l.1 2.8z"/><path d="M29.2 5.4h8.8v6.2H22.2l4.7-5.4c.6-.5 1.4-.8 2.3-.8zm11.4 0h5.4c1.2 0 2.4.4 3.3 1.1l4.4 5.1H40.6V5.4z"/><circle cx="18" cy="20.5" r="4.3" fill="var(--mc-surface)"/><circle cx="18" cy="20.5" r="1.8" stroke-width="1.2"/><circle cx="49" cy="20.5" r="4.3" fill="var(--mc-surface)"/><circle cx="49" cy="20.5" r="1.8" stroke-width="1.2"/></svg>',
+        'coupe' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h4.5m10.5 0h27m10.5 0h5.5l.8-3.6c.3-1.8-1-3.5-2.8-4L49 11l-9.2-5.4C38 4.6 35.9 4.2 33.8 4.2H24.5c-2.1 0-4.1.7-5.8 2l-6.7 5.5-5.8 1.5C4.5 13.7 3.4 15.2 3.5 17l1 3.5z"/><path d="M23.5 6.8h10.2c1.6 0 3.2.4 4.5 1.2l7.3 4H16.5l5.4-4.6c.5-.4 1-.6 1.6-.6z"/><circle cx="14.5" cy="20.5" r="4.5" fill="var(--mc-surface)"/><circle cx="14.5" cy="20.5" r="1.9" stroke-width="1.2"/><circle cx="52.5" cy="20.5" r="4.5" fill="var(--mc-surface)"/><circle cx="52.5" cy="20.5" r="1.9" stroke-width="1.2"/></svg>',
+        'break' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20h4m10.5 0h28.5m10.5 0h4l1-7.2c.2-1.8-.9-3.6-2.6-4.2L55 3.6c-.8-.6-1.8-.9-2.8-.9H23.5c-2.2 0-4.3 1-5.8 2.6L12 11.4 6.2 13c-1.7.5-2.8 2-2.7 3.8l1 3.2z"/><path d="M23.2 5.2h10.5v6H15.8l5.3-5.2c.6-.5 1.3-.8 2.1-.8zm13.2 0h9.2v6h-9.2v-6zm11.8 0h3.6c.8 0 1.6.3 2.2.9l4.2 5.1h-10v-6z"/><circle cx="14" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="14" cy="20.5" r="1.8" stroke-width="1.2"/><circle cx="53" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="53" cy="20.5" r="1.8" stroke-width="1.2"/></svg>',
+        'cabriolet' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h4.5m10.5 0h27.5m10.5 0h4.5l.8-4c.2-1.7-1.1-3.2-2.9-3.5H43.5l-1.5-2.2m-17.8 2.2H17l-4.5-6.2M4.5 20.5l-.8-3.8c-.2-1.7 1-3.2 2.8-3.5l10.5-.2M24 13l18.5.1M33 9.5v3.5m7-3.2v3.2"/><path d="M18 12.8l4.5-6.2" stroke-width="1.7"/><circle cx="14.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="14.5" cy="20.5" r="1.8" stroke-width="1.2"/><circle cx="52.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="52.5" cy="20.5" r="1.8" stroke-width="1.2"/></svg>',
+        'pickup' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20h4m11 0h26m11 0h5.5l.6-7.5c0-1-.8-1.8-1.8-1.8H40V5.2C40 3.4 38.6 2 36.8 2H22c-2 0-3.8 1-4.9 2.7L12.5 11H6.8C5 11 3.6 12.5 3.7 14.3L4.5 20z"/><path d="M22 4.6h6.8v6.2H16.2l3.8-5.1c.5-.7 1.2-1.1 2-1.1zm9.4 0h5.2c.6 0 1 .4 1 1v5.2h-6.2V4.6zM40 10.7v7.5"/><circle cx="14" cy="20.5" r="4.9" fill="var(--mc-surface)"/><circle cx="14" cy="20.5" r="2" stroke-width="1.2"/><circle cx="51" cy="20.5" r="4.9" fill="var(--mc-surface)"/><circle cx="51" cy="20.5" r="2" stroke-width="1.2"/></svg>',
+        'monospace' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20h4m10.5 0h26.5m10.5 0h4l.8-8.2c.2-2.2-.9-4.3-2.8-5.5L51 2.2c-1-.6-2.2-.9-3.4-.9H29.5c-3.5 0-6.8 1.5-9.2 4.1L12.2 12l-4.5 1.2C5.8 13.7 4.6 15.4 4.8 17.3L5.5 20z"/><path d="M29.2 3.9h7.5v7.4H17.5l6.8-6c1.4-.9 3.1-1.4 4.9-1.4zm10.2 0h8.2c1 0 2 .3 2.8.8l5 3.5.3 3.1H39.4V3.9z"/><circle cx="14.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="14.5" cy="20.5" r="1.8" stroke-width="1.2"/><circle cx="51.5" cy="20.5" r="4.4" fill="var(--mc-surface)"/><circle cx="51.5" cy="20.5" r="1.8" stroke-width="1.2"/></svg>',
+        'fourgon' => '<svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 68 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5h4.5m10.5 0h26m10.5 0h4.5V5.2c0-1.8-1.4-3.2-3.2-3.2H25.2c-2.2 0-4.3 1-5.6 2.8l-5.2 6.8-6.4 1.2C6 13.2 4.8 14.8 4.8 16.8l.7 3.7z"/><path d="M25 4.8h6v6.8H18.4l4.4-5.7c.5-.7 1.3-1.1 2.2-1.1zM34.5 2v17.8"/><circle cx="15" cy="20.5" r="4.6" fill="var(--mc-surface)"/><circle cx="15" cy="20.5" r="1.9" stroke-width="1.2"/><circle cx="52" cy="20.5" r="4.6" fill="var(--mc-surface)"/><circle cx="52" cy="20.5" r="1.9" stroke-width="1.2"/></svg>',
+    );
+
+    if (strpos($key, 'suv') !== false || strpos($key, '4x4') !== false) {
+        return $silhouettes['suv'];
+    }
+    if (strpos($key, 'citadine') !== false || strpos($key, 'hatchback') !== false) {
+        return $silhouettes['citadine'];
+    }
+    if (strpos($key, 'coupe') !== false) {
+        return $silhouettes['coupe'];
+    }
+    if (strpos($key, 'break') !== false || strpos($key, 'estate') !== false || strpos($key, 'wagon') !== false) {
+        return $silhouettes['break'];
+    }
+    if (strpos($key, 'cabriolet') !== false || strpos($key, 'convertible') !== false || strpos($key, 'roadster') !== false) {
+        return $silhouettes['cabriolet'];
+    }
+    if (strpos($key, 'pick') !== false) {
+        return $silhouettes['pickup'];
+    }
+    if (strpos($key, 'monospace') !== false || strpos($key, 'mpv') !== false) {
+        return $silhouettes['monospace'];
+    }
+    if (strpos($key, 'fourgon') !== false || strpos($key, 'van') !== false || strpos($key, 'utilitaire') !== false) {
+        return $silhouettes['fourgon'];
+    }
+    return $silhouettes['berline'];
+}
+
 // ============================================
 // VEHICLE QUERIES & VISIBILITY
 // ============================================

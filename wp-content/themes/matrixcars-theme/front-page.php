@@ -175,6 +175,7 @@ $body_types   = get_terms(array('taxonomy' => 'mc_body_type', 'hide_empty' => fa
     </div>
 </section>
 
+
 <!-- 3. FEATURED VEHICLES -->
 <?php
 $featured = mc_get_featured_vehicles(6);
@@ -225,14 +226,10 @@ if (!empty($featured)) : ?>
                 $cat_url = add_query_arg('body_type', $cat->term_id, $vehicles_url);
                 ?>
                 <a href="<?php echo esc_url($cat_url); ?>" class="mc-category-tile" data-reveal>
-                    <svg class="mc-category-tile__icon" aria-hidden="true" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 19h40M8 19l3-7.5C12.2 8.8 14.6 7 17.5 7h11.2c2.8 0 5.3 1.6 6.8 4l3.5 3.5c1.5 1 2.5 2.6 2.5 4.5H8z"/>
-                        <circle cx="13.5" cy="20" r="3.5" fill="var(--mc-canvas)"/>
-                        <circle cx="35.5" cy="20" r="3.5" fill="var(--mc-canvas)"/>
-                    </svg>
+                    <?php echo mc_body_type_icon($cat); ?>
                     <span class="mc-category-tile__name"><?php echo esc_html($cat->name); ?></span>
                     <span class="mc-category-tile__count">
-                        <?php echo esc_html((int) $cat->count . ' ' . mc_t('vehicles_count_label')); ?>
+                        <?php echo esc_html(mc_format_number((int) $cat->count) . ' ' . mc_t('vehicles_count_label')); ?>
                     </span>
                 </a>
             <?php endforeach; ?>
